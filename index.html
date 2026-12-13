@@ -49,8 +49,8 @@
         <script type="text/javascript">
 
           var map = L.map('map', {
-              center: [44.58,103.46],
-              zoom: 10
+              center: [39.82,-98.58],
+              zoom: 2
           });
 
 
@@ -66,20 +66,21 @@
             
             
         function getColor(value) {
-            return value > 29145505 ? '#54278f':
-                   value > 13002700  ? '#756bb1':
-                   value > 7705281  ? '#9e9ac8':
-                   value > 3605944  ? '#cbc9e2':
-                                 '#f2f0f7';
-        }
+    return value > 29145505 ? '#1a1a1a' : 
+           value > 13002700 ? '#4d4d4d' : 
+           value > 7705281  ? '#808080' : 
+           value > 3605944  ? '#b3b3b3' : 
+                              '#e6e6e6';  
+}
+
 
         function style(feature){
             return {
-                fillColor: getColor(feature.properties.POP2020),   // pop_den is the field name for the population density data
+                fillColor: getColor(feature.properties.POP2020),   
                 weight: 2,
                 opacity: 1,
                 color: 'gray',
-                fillOpacity: 0.9
+                fillOpacity: 0.3
             };
         }
 
@@ -87,17 +88,15 @@
         var NAME = L.geoJson(data, {style:style}).addTo(map);
             
         
-        var legend = L.control({position: 'bottomright'}); // Try the other three corners if you like.
+        var legend = L.control({position: 'bottomright'}); 
 
         legend.onAdd = function (map) {
 
             var div = L.DomUtil.create('div', 'legend'),
-                grades = [0, 3605944, 7705281, 13002700, 29145505]; // The break values that define the intervals, note we begin from 0 here
+                grades = [0, 3605944, 7705281, 13002700, 29145505]; 
 
-            div.innerHTML = '<b>Population Density <br> 2020 <br></b>'; // The legend title, written in HTML
-
-            // Loop through the classes and generate a label with a color box for each interval.
-            // If you are creating a choropleth map, you DO NOT need to change the lines below.
+            div.innerHTML = '<b>Population Density <br> 2020 <br></b>'; 
+            
             for (var i = 0; i < grades.length; i++) {
                 div.innerHTML +=
                 '<i style="background:' + getColor(grades[i] + 1) + '"></i>' +
@@ -131,14 +130,14 @@
         L.control.layers(basemaps, overlaymaps).addTo(map);
             
                         
-        // Removing the legend when the layer is removed
+       
         map.on('overlayremove', function(eventLayer){
-          if (eventLayer.name == 'NAME'){ // We use the key/display name to refer to the layer
-            map.removeControl(legend); // legend is the variable name of the layer legend
+          if (eventLayer.name == 'NAME'){ 
+            map.removeControl(legend);
           }
         });
 
-        // Adding the legend when the layer is added
+        
         map.on('overlayadd', function(eventLayer){
           if (eventLayer.name == 'NAME'){
             legend.addTo(map);
